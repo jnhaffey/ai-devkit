@@ -39,6 +39,7 @@ ai-devkit init --phases requirements,design,planning
 ```
 
 This will:
+
 1. Create a `.ai-devkit.json` configuration file
 2. Set up your AI development environment (Cursor/Claude Code)
 3. Generate phase templates in `docs/ai/`
@@ -52,6 +53,7 @@ This will:
 - **Testing**: Testing strategy, test cases, and quality assurance
 - **Deployment**: Deployment process, infrastructure, and release procedures
 - **Monitoring**: Monitoring strategy, metrics, alerts, and observability
+- **Research**: Structured investigation and analysis of features, technologies, and implementation approaches
 
 ## Commands
 
@@ -60,11 +62,13 @@ This will:
 Initialize AI DevKit in your project.
 
 **Options:**
+
 - `-e, --environment <env>`: Specify environment (cursor|claude|both)
 - `-a, --all`: Initialize all phases at once
 - `-p, --phases <phases>`: Comma-separated list of specific phases
 
 **Examples:**
+
 ```bash
 # Interactive mode
 ai-devkit init
@@ -81,6 +85,7 @@ ai-devkit init --phases requirements,design,implementation
 Add or update a specific phase template.
 
 **Examples:**
+
 ```bash
 # Interactive selection
 ai-devkit phase
@@ -88,6 +93,18 @@ ai-devkit phase
 # Add specific phase
 ai-devkit phase requirements
 ai-devkit phase testing
+ai-devkit phase research
+```
+
+### `ai-devkit research`
+
+Set up research templates for structured investigation and analysis.
+
+**Examples:**
+
+```bash
+# Set up research templates
+ai-devkit research
 ```
 
 ## Generated Structure
@@ -111,12 +128,15 @@ your-project/
 │       │   └── README.md
 │       ├── deployment/
 │       │   └── README.md
-│       └── monitoring/
+│       ├── monitoring/
+│       │   └── README.md
+│       └── research/
 │           └── README.md
 └── [Environment-specific files]
 ```
 
 ### For Cursor:
+
 ```
 └── .cursor/
     ├── rules/                # Project-specific rules (Markdown files)
@@ -130,10 +150,12 @@ your-project/
         ├── check-implementation.md
         ├── review-design.md
         ├── review-requirements.md
-        └── capture-knowledge.md
+        ├── capture-knowledge.md
+        └── research-command.md
 ```
 
 ### For Claude Code:
+
 ```
 └── .claude/
     ├── CLAUDE.md             # Workspace configuration
@@ -146,7 +168,8 @@ your-project/
         ├── check-implementation.md
         ├── review-design.md
         ├── review-requirements.md
-        └── capture-knowledge.md
+        ├── capture-knowledge.md
+        └── research-command.md
 ```
 
 ## Customizing Templates
@@ -170,10 +193,12 @@ Templates are designed to provide structure while remaining concise and AI-frien
 ### Cursor
 
 Generated files:
+
 - `.cursor/rules/`: Project-specific rules as Markdown files (per [Cursor documentation](https://cursor.com/docs/context/rules))
 - `.cursor/commands/`: Custom slash commands as Markdown files (per [Cursor documentation](https://cursor.com/docs/agent/chat/commands))
 
 Available slash commands:
+
 - `/new-requirement`: Complete workflow for adding a new feature from requirements to PR
 - `/code-review`: Structured local code review against design docs before pushing changes
 - `/execute-plan`: Walk a feature plan task-by-task with interactive prompts
@@ -182,16 +207,19 @@ Available slash commands:
 - `/check-implementation`: Compare implementation with design
 - `/review-design`: Review system design and architecture
 - `/review-requirements`: Review and summarize requirements
+- `/research-command`: Conduct structured research on features, technologies, or implementation approaches
 
 Each command is stored as a plain Markdown file in `.cursor/commands/` and will automatically appear when you type `/` in Cursor's chat input.
 
 ### Claude Code
 
 Generated files:
+
 - `.claude/CLAUDE.md`: Workspace configuration and guidelines
 - `.claude/commands/`: Custom commands as Markdown files
 
 Available commands:
+
 - `new-requirement` - Complete workflow for adding a new feature from requirements to PR
 - `code-review` - Structured local code review against design docs before pushing changes
 - `execute-plan` - Walk a feature plan task-by-task with interactive prompts
@@ -201,6 +229,7 @@ Available commands:
 - `review-design` - Review system design and architecture
 - `review-requirements` - Review and summarize requirements
 - `capture-knowledge` - Analyze and explain code with recursive dependency analysis and Mermaid diagrams
+- `research-command` - Conduct structured research on features, technologies, or implementation approaches
 
 Commands can be referenced in Claude Code chats to guide AI assistance through your development phases.
 
@@ -209,32 +238,39 @@ Commands can be referenced in Claude Code chats to guide AI assistance through y
 ### Initial Project Setup
 
 1. **Initialize your project:**
+
    ```bash
    ai-devkit init
    ```
 
 2. **Start with requirements:**
+
    - Fill out `docs/ai/requirements/README.md`
    - Use your AI assistant to help clarify and document requirements
 
 3. **Design your system:**
+
    - Complete `docs/ai/design/README.md` and feature-specific files
    - Include mermaid diagrams for architecture, component interactions, and data flow
    - Reference requirements when making design decisions
 
 4. **Plan your work:**
+
    - Break down tasks in `docs/ai/planning/README.md`
    - Estimate and prioritize
 
 5. **Implement with guidance:**
+
    - Follow patterns in `docs/ai/implementation/README.md`
    - Keep implementation notes updated
 
 6. **Test thoroughly:**
+
    - Use `docs/ai/testing/README.md` as your testing guide
    - Document test cases and results
 
 7. **Deploy confidently:**
+
    - Follow deployment procedures in `docs/ai/deployment/README.md`
 
 8. **Monitor and iterate:**
@@ -255,10 +291,12 @@ Commands can be referenced in Claude Code chats to guide AI assistance through y
    - 🔀 Git commits and PR/MR creation
 
 **Review and refine your documentation:**
+
 - After drafting requirements, run `/review-requirements` to validate completeness
 - After drafting design, run `/review-design` to ensure architecture clarity and mermaid diagrams
 
 **Execute your plan:**
+
 - Run `/execute-plan` to step through tasks interactively:
   - Reads `docs/ai/planning/feature-{name}.md`
   - Presents tasks in order with context
@@ -266,6 +304,7 @@ Commands can be referenced in Claude Code chats to guide AI assistance through y
   - Prompts you to update documentation as you progress
 
 **Before pushing your code:**
+
 - Run `/code-review` to perform a structured local review:
   - Checks alignment with design docs
   - Spots logic/security/performance issues
@@ -273,9 +312,11 @@ Commands can be referenced in Claude Code chats to guide AI assistance through y
   - Suggests documentation updates
 
 **Generate comprehensive tests:**
+
 - Run `/writing-test` to create unit and integration tests targeting 100% coverage
 
 This workflow creates feature-specific files:
+
 - `docs/ai/requirements/feature-{name}.md`
 - `docs/ai/design/feature-{name}.md`
 - `docs/ai/planning/feature-{name}.md`
@@ -289,27 +330,32 @@ This workflow creates feature-specific files:
 The `capture-knowledge` command helps you understand how existing code works by analyzing it from any entry point and generating comprehensive documentation with visual diagrams.
 
 **In Cursor:**
+
 ```
 /capture-knowledge <entry-point> [options]
 ```
 
 **In Claude Code:**
+
 ```
 Use the capture-knowledge command to analyze <entry-point>
 ```
 
 **Entry Point Types:**
+
 - **File**: `/capture-knowledge src/api/users.ts` - Analyzes a specific file
 - **Folder**: `/capture-knowledge src/services/` - Analyzes an entire module
 - **Function**: `/capture-knowledge calculateTotalPrice` - Analyzes a specific function
 - **API Endpoint**: `/capture-knowledge POST:/api/users` - Analyzes an API endpoint flow
 
 **Options:**
+
 - `--depth <n>` - Control recursion depth (default: 3)
 - `--save` - Save output to `docs/ai/knowledge/`
 - `--diagram-only` - Generate only diagrams
 
 **What You Get:**
+
 - 📖 **Detailed Explanation**: Natural language description of how the code works
 - 🔍 **Implementation Details**: Key components, logic flow, and design patterns
 - 🔗 **Recursive Dependency Analysis**: Automatically traces and explains all dependencies
@@ -319,23 +365,27 @@ Use the capture-knowledge command to analyze <entry-point>
 **Example Outputs:**
 
 For functions, you get:
+
 - Flowchart showing execution path
 - Parameter and return value documentation
 - Called functions and their purposes
 - Error handling strategy
 
 For API endpoints, you get:
+
 - Sequence diagram showing request flow
 - Validation and authentication steps
 - Database operations
 - Response format
 
 For modules/folders, you get:
+
 - Architecture diagram showing component relationships
 - Overview of each file's purpose
 - Module boundaries and dependencies
 
 **Use Cases:**
+
 - 🎯 Onboarding new developers to understand the codebase
 - 📚 Generating documentation for complex systems
 - 🔍 Debugging by understanding complete execution flow
@@ -343,6 +393,7 @@ For modules/folders, you get:
 - 📖 Creating knowledge base entries
 
 **Example Workflow:**
+
 ```bash
 # Understand a payment function
 /capture-knowledge processPayment --depth 4
@@ -428,20 +479,21 @@ MIT
 
 ## Quick Reference
 
-| Task | Command |
-|------|---------|
-| Initialize everything | `npx ai-devkit init --all` |
-| Initialize for Cursor | `npx ai-devkit init --environment cursor` |
-| Add specific phases | `npx ai-devkit init --phases requirements,design` |
-| Add one phase later | `npx ai-devkit phase testing` |
-| Guided feature workflow | `/new-requirement` (Cursor & Claude) |
-| Execute feature plan | `/execute-plan` (Cursor & Claude) |
-| Generate tests | `/writing-test` (Cursor & Claude) |
-| Local code review | `/code-review` (Cursor & Claude) |
-| Help | `npx ai-devkit --help` |
+| Task                      | Command                                           |
+| ------------------------- | ------------------------------------------------- |
+| Initialize everything     | `npx ai-devkit init --all`                        |
+| Initialize for Cursor     | `npx ai-devkit init --environment cursor`         |
+| Add specific phases       | `npx ai-devkit init --phases requirements,design` |
+| Add one phase later       | `npx ai-devkit phase testing`                     |
+| Set up research templates | `npx ai-devkit research`                          |
+| Guided feature workflow   | `/new-requirement` (Cursor & Claude)              |
+| Execute feature plan      | `/execute-plan` (Cursor & Claude)                 |
+| Generate tests            | `/writing-test` (Cursor & Claude)                 |
+| Local code review         | `/code-review` (Cursor & Claude)                  |
+| Conduct research          | `/research-command` (Cursor & Claude)             |
+| Help                      | `npx ai-devkit --help`                            |
 
-| Quick links | Description |
-|-------------|-------------|
+| Quick links                  | Description                      |
+| ---------------------------- | -------------------------------- |
 | [CHANGELOG.md](CHANGELOG.md) | Recent changes and release notes |
-| [templates/](templates/) | Phase and environment templates |
-
+| [templates/](templates/)     | Phase and environment templates  |
